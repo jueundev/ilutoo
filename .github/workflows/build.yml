@@ -6,9 +6,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # 예약 발행: 날짜가 미래인 글은 그 시각이 지난 다음 빌드에 나온다 (한국 시간 0시, 6시, 12시, 18시)
+  # 예약 발행: 날짜가 미래인 글은 그 시각이 지나고 30분 안에 나온다 (아래 Check scheduled posts)
   schedule:
-    - cron: "0 3,9,15,21 * * *"
+    - cron: "7,37 * * * *"
 
 permissions:
   contents: read
@@ -22,6 +22,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.due.outputs.go }}
     steps:
       - name: Checkout source
         uses: actions/checkout@v7
@@ -31,21 +33,50 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      # 예약 발행: 30분마다 깨어나서 날짜가 막 지난 글(지난 45분 안)이 있을 때만 빌드한다. 하루 한 번(한국 시간 새벽 3시)은 그냥 다시 빌드한다.
+      - name: Check scheduled posts
+        id: due
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime, glob, re
+          now = datetime.datetime.now(datetime.timezone.utc)
+          since = now - datetime.timedelta(minutes=45)
+          go = now.hour == 18 and now.minute < 30
+          pat = re.compile(r'^date:\s*["\']?(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?\s*([+-]\d{2}):?(\d{2})?', re.M)
+          for f in glob.glob('_posts/*'):
+              m = pat.search(open(f, encoding='utf-8', errors='replace').read(4000))
+              if not m:
+                  continue
+              y, mo, d, h, mi, s = (int(x or 0) for x in m.groups()[:6])
+              off = m.group(7)
+              tz = datetime.timezone(datetime.timedelta(hours=int(off), minutes=(1 if int(off) >= 0 else -1) * int(m.group(8) or 0))) if off else datetime.timezone(datetime.timedelta(hours=9))
+              t = datetime.datetime(y, mo, d, h, mi, s, tzinfo=tz)
+              if since < t <= now:
+                  go = True
+                  print('due ' + f, file=__import__('sys').stderr)
+          print('go=' + ('true' if go else 'false'))
+          PY
+
       - name: Setup Pages
+        if: steps.due.outputs.go == 'true'
         uses: actions/configure-pages@v6
 
       - name: Setup Ruby
+        if: steps.due.outputs.go == 'true'
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: 3.4
           bundler-cache: true
 
       - name: Build site
+        if: steps.due.outputs.go == 'true'
         run: bundle exec jekyll b -q -d _site
         env:
           JEKYLL_ENV: "production"
 
       - name: Upload site artifact
+        if: steps.due.outputs.go == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
@@ -56,6 +87,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
+    if: needs.build.outputs.go == 'true'
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
