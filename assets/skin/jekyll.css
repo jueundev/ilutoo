@@ -1,0 +1,36 @@
+/* I Love You Too Jekyll 판에서만 쓰는 보충 스타일. 티스토리 스킨 style.css 다음에 읽는다. */
+
+/* 본문 위아래 광고 자리 */
+.post-body .ad-slot {
+  margin: 24px 0;
+  min-height: 1px;
+}
+
+/* 사진 */
+.post-body figure.imageblock img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 댓글, 공감, 방명록 (giscus) */
+.lb-comments {
+  margin-top: 48px;
+}
+.lb-comments .comments-header h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+.lb-comments-note {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.lb-comments .giscus,
+.lb-comments .giscus-frame {
+  width: 100%;
+}
+
+/* 검색창 (티스토리 검색 치환자 대신 form) */
+form.search-box {
+  margin: 0;
+}
