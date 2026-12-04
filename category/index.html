@@ -35,7 +35,7 @@
     var t = null;
     try { t = localStorage.getItem('ilutoo-theme'); } catch (e) {}
     if (t !== 'light' && t !== 'dark') {
-      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      t = 'light'; // 방문자가 고르기 전까지 기본은 밝은 테마
     }
     document.documentElement.setAttribute('data-theme', t);
   })();
@@ -112,7 +112,7 @@
     <p class="drawer-label">카테고리</p>
     <div class="drawer-cat"><ul class="tt_category">
   <li class="">
-    <a href="/ilutoo/category/" class="link_tit">분류 전체보기 <span class="c_cnt">(0)</span></a>
+    <a href="/ilutoo/category/" class="link_tit">분류 전체보기 <span class="c_cnt">(10)</span></a>
     <ul class="category_list">
       <li class="">
         <a href="/ilutoo/category/%EC%98%A4%EB%8A%98%20%ED%95%98%EB%A3%A8/" class="link_item">오늘 하루 <span class="c_cnt">(0)</span></a>
@@ -149,11 +149,11 @@
         </ul>
       </li>
       <li class="">
-        <a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/" class="link_item">정리 <span class="c_cnt">(0)</span></a>
+        <a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/" class="link_item">정리 <span class="c_cnt">(10)</span></a>
         <ul class="sub_category_list">
-          <li class=""><a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/%EC%A0%95%EB%B3%B4/" class="link_sub_item">정보 <span class="c_cnt">(0)</span></a></li>
+          <li class=""><a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/%EC%A0%95%EB%B3%B4/" class="link_sub_item">정보 <span class="c_cnt">(6)</span></a></li>
           <li class=""><a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/%EB%8F%85%EC%84%9C/" class="link_sub_item">독서 <span class="c_cnt">(0)</span></a></li>
-          <li class=""><a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/%EB%AF%B8%EC%8A%A4%ED%84%B0%EB%A6%AC/" class="link_sub_item">미스터리 <span class="c_cnt">(0)</span></a></li>
+          <li class=""><a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/%EB%AF%B8%EC%8A%A4%ED%84%B0%EB%A6%AC/" class="link_sub_item">미스터리 <span class="c_cnt">(4)</span></a></li>
         </ul>
       </li>
       <li class="">
@@ -189,9 +189,10 @@
   </div>
   <div class="drawer-section drawer-blogs">
     <p class="drawer-label">다른 블로그</p>
-    <a class="blog-link" href="https://jueundev.github.io/" target="_blank" rel="noopener"><b>Life in Beta</b><span>개발 블로그</span></a>
-    <a class="blog-link" href="https://blog.naver.com/ilutoo" target="_blank" rel="noopener"><b>두잇 & 스테이</b><span>네이버 블로그</span></a>
-    <a class="blog-link" href="https://ilutoo.tistory.com/" target="_blank" rel="noopener"><b>I Love You Too (티스토리)</b><span>티스토리</span></a>
+    <a class="blog-link" href="https://jueundev.github.io/life-in-beta/" target="_blank" rel="noopener"><b>Life in Beta</b><span><span class="lb-platform is-github">GitHub</span>개발 블로그</span></a>
+    <a class="blog-link" href="https://life-in-beta.tistory.com/" target="_blank" rel="noopener"><b>Life in Beta</b><span><span class="lb-platform is-tistory">티스토리</span>개발 블로그</span></a>
+    <a class="blog-link" href="https://ilutoo.tistory.com/" target="_blank" rel="noopener"><b>I Love You Too</b><span><span class="lb-platform is-tistory">티스토리</span>일상 기록</span></a>
+    <a class="blog-link" href="https://blog.naver.com/ilutoo" target="_blank" rel="noopener"><b>두잇 & 스테이</b><span><span class="lb-platform is-naver">네이버</span>맛집, 일상</span></a>
   </div>
   <div class="drawer-links">
     <a href="/ilutoo/tag/">태그</a>
@@ -203,13 +204,232 @@
 <main id="content" class="site-main">
 <section class="list-head">
   <p class="list-kicker" id="listKicker">카테고리</p>
-  <h1 class="list-title" id="listTitle">분류 전체보기 <span class="list-count" id="listCount">(0)</span></h1>
+  <h1 class="list-title" id="listTitle">분류 전체보기 <span class="list-count" id="listCount">(10)</span></h1>
   <p class="list-desc"></p>
 </section>
 <ol class="list-rows" id="listRows">
+  <li>
+    <a href="/ilutoo/posts/camino-frances/">
+      <span class="row-title">산티아고 순례길 프랑스 길</span>
+      <time class="row-date">2026. 12. 4. 18:00</time>
+    </a>
+  </li>
+  <li>
+    <a href="/ilutoo/posts/bulguksa-seokguram/">
+      <span class="row-title">불국사와 석굴암</span>
+      <time class="row-date">2026. 12. 4. 17:00</time>
+    </a>
+  </li>
+  <li>
+    <a href="/ilutoo/posts/instant-ramen-history/">
+      <span class="row-title">인스턴트 라면의 역사</span>
+      <time class="row-date">2026. 12. 4. 16:00</time>
+    </a>
+  </li>
+  <li>
+    <a href="/ilutoo/posts/arabica-robusta/">
+      <span class="row-title">아라비카와 로부스타</span>
+      <time class="row-date">2026. 12. 4. 15:00</time>
+    </a>
+  </li>
+  <li>
+    <a href="/ilutoo/posts/tteokguk/">
+      <span class="row-title">설날과 떡국</span>
+      <time class="row-date">2026. 12. 4. 14:00</time>
+    </a>
+  </li>
+  <li>
+    <a href="/ilutoo/posts/bosingak-33-strokes/">
+      <span class="row-title">제야의 종은 왜 33번 칠까</span>
+      <time class="row-date">2026. 12. 4. 13:00</time>
+    </a>
+  </li>
+  <li>
+    <a href="/ilutoo/posts/antikythera-mechanism/">
+      <span class="row-title">안티키테라 기계</span>
+      <time class="row-date">2026. 12. 4. 12:00</time>
+    </a>
+  </li>
+  <li>
+    <a href="/ilutoo/posts/tunguska-event/">
+      <span class="row-title">퉁구스카 대폭발</span>
+      <time class="row-date">2026. 12. 4. 11:00</time>
+    </a>
+  </li>
+  <li>
+    <a href="/ilutoo/posts/roanoke-colony/">
+      <span class="row-title">로어노크 식민지 실종</span>
+      <time class="row-date">2026. 12. 4. 10:00</time>
+    </a>
+  </li>
+  <li>
+    <a href="/ilutoo/posts/voynich-manuscript/">
+      <span class="row-title">보이니치 필사본</span>
+      <time class="row-date">2026. 12. 4. 09:00</time>
+    </a>
+  </li>
 </ol>
-<p class="empty-note">글이 없습니다.</p>
 <div class="entries" id="entries">
+  <article class="card">
+  <a href="/ilutoo/posts/camino-frances/" class="card-link">
+    <div class="card-media">
+      <img src="/ilutoo/assets/img/posts/camino-frances/01_Camino_de_Santiago_5364961214.jpg" alt="" loading="lazy">
+    </div>
+    <div class="card-body">
+      <p class="card-meta">
+        <span class="card-cat">정리/정보</span>
+        <time class="card-date" datetime="2026-12-04T18:00:00+09:00">2026. 12. 4.</time>
+      </p>
+      <h2 class="card-title">산티아고 순례길 프랑스 길</h2>
+      <p class="card-summary">산티아고 순례길은 스페인 북서부 갈리시아 지방의 도시 산티아고 데 콤포스텔라로 향하는 길을 모두 이르는 말이다. 여러 갈래 가운데 가장 많은 사람이 걷는 길이 ‘프랑스 길(Camino Francés)’이다. 흔히 프랑스 남서부 국경 마을 생장피에드포르에서 출발해 피레네산맥을 넘고 ...</p>
+    </div>
+  </a>
+</article>
+
+  <article class="card">
+  <a href="/ilutoo/posts/bulguksa-seokguram/" class="card-link">
+    <div class="card-media">
+      <img src="/ilutoo/assets/img/posts/bulguksa-seokguram/01_Bulguksa_temple_entrance_gate_stairs_flo.jpg" alt="" loading="lazy">
+    </div>
+    <div class="card-body">
+      <p class="card-meta">
+        <span class="card-cat">정리/정보</span>
+        <time class="card-date" datetime="2026-12-04T17:00:00+09:00">2026. 12. 4.</time>
+      </p>
+      <h2 class="card-title">불국사와 석굴암</h2>
+      <p class="card-summary">경주 토함산에는 1995년 12월 유네스코 세계유산에 함께 이름을 올린 두 곳이 있다. 산기슭의 불국사와 산 중턱의 석굴암이다. 수학여행지로 워낙 익숙해서 다 아는 곳처럼 느껴지지만 하나씩 따져 보면 궁금한 점이 많다. 누가 왜 지었는지, 다보탑과 석가탑은 왜 대웅전 앞에 마주 서...</p>
+    </div>
+  </a>
+</article>
+
+  <article class="card">
+  <a href="/ilutoo/posts/instant-ramen-history/" class="card-link">
+    <div class="card-media">
+      <img src="/ilutoo/assets/img/posts/instant-ramen-history/01_Ramyeon_1.jpg" alt="" loading="lazy">
+    </div>
+    <div class="card-body">
+      <p class="card-meta">
+        <span class="card-cat">정리/정보</span>
+        <time class="card-date" datetime="2026-12-04T16:00:00+09:00">2026. 12. 4.</time>
+      </p>
+      <h2 class="card-title">인스턴트 라면의 역사</h2>
+      <p class="card-summary">물이 끓으면 면과 수프를 넣고 몇 분 기다린다. 너무 익숙해서 원래부터 있던 음식 같지만 인스턴트 라면의 역사는 70년이 채 되지 않는다. 세계 첫 인스턴트 라면은 1958년 일본에서 나왔고 한국 첫 라면은 그로부터 5년 뒤인 1963년에 나왔다. 컵에 담긴 라면은 1971년에야 ...</p>
+    </div>
+  </a>
+</article>
+
+  <article class="card">
+  <a href="/ilutoo/posts/arabica-robusta/" class="card-link">
+    <div class="card-media">
+      <img src="/ilutoo/assets/img/posts/arabica-robusta/01_Coffee_beans2.jpg" alt="" loading="lazy">
+    </div>
+    <div class="card-body">
+      <p class="card-meta">
+        <span class="card-cat">정리/정보</span>
+        <time class="card-date" datetime="2026-12-04T15:00:00+09:00">2026. 12. 4.</time>
+      </p>
+      <h2 class="card-title">아라비카와 로부스타</h2>
+      <p class="card-summary">원두 봉지나 카페 메뉴판에서 “아라비카 100%”라는 문구를 자주 본다. 그렇다면 아라비카가 아닌 커피는 무엇일까. 인스턴트 커피 성분표에 적힌 로부스타는 아라비카와 어떻게 다를까.</p>
+    </div>
+  </a>
+</article>
+
+  <article class="card">
+  <a href="/ilutoo/posts/tteokguk/" class="card-link">
+    <div class="card-media">
+      <img src="/ilutoo/assets/img/posts/tteokguk/01_Tteokguk_2.jpg" alt="" loading="lazy">
+    </div>
+    <div class="card-body">
+      <p class="card-meta">
+        <span class="card-cat">정리/정보</span>
+        <time class="card-date" datetime="2026-12-04T14:00:00+09:00">2026. 12. 4.</time>
+      </p>
+      <h2 class="card-title">설날과 떡국</h2>
+      <p class="card-summary">설날 아침 떡국 한 그릇을 비우면 어른들은 한 살 더 먹었다고 말한다. 매년 듣는 말인데 막상 따져 보면 모르는 게 많다. 떡국을 언제부터 설날에 먹었는지, 가래떡을 왜 동그랗고 얇게 써는지, 개성이나 충청도에서는 어떤 떡국을 끓였는지 같은 것들이다.</p>
+    </div>
+  </a>
+</article>
+
+  <article class="card">
+  <a href="/ilutoo/posts/bosingak-33-strokes/" class="card-link">
+    <div class="card-media">
+      <img src="/ilutoo/assets/img/posts/bosingak-33-strokes/01_Bosingak_Bell_Pavilion_Seoul_1_262593117.jpg" alt="" loading="lazy">
+    </div>
+    <div class="card-body">
+      <p class="card-meta">
+        <span class="card-cat">정리/정보</span>
+        <time class="card-date" datetime="2026-12-04T13:00:00+09:00">2026. 12. 4.</time>
+      </p>
+      <h2 class="card-title">제야의 종은 왜 33번 칠까</h2>
+      <p class="card-summary">해마다 12월 31일 자정이 되면 서울 종로 보신각에서 종이 33번 울린다. 1953년부터 이어져 온 제야의 종 타종 행사다. 제야(除夜)는 한 해의 마지막 날 밤을 가리킨다.</p>
+    </div>
+  </a>
+</article>
+
+  <article class="card">
+  <a href="/ilutoo/posts/antikythera-mechanism/" class="card-link">
+    <div class="card-media">
+      <img src="/ilutoo/assets/img/posts/antikythera-mechanism/01_Ancient_Greece_The_Antikythera_Mechanism.jpg" alt="" loading="lazy">
+    </div>
+    <div class="card-body">
+      <p class="card-meta">
+        <span class="card-cat">정리/미스터리</span>
+        <time class="card-date" datetime="2026-12-04T12:00:00+09:00">2026. 12. 4.</time>
+      </p>
+      <h2 class="card-title">안티키테라 기계</h2>
+      <p class="card-summary">그리스 아테네 국립고고학박물관의 청동 전시실에는 삭아서 돌덩이처럼 굳은 청동 조각들이 놓여 있다. 가장 큰 조각 안에는 톱니바퀴가 겹겹이 박혀 있다. 2천 년도 더 전에 바다에 가라앉은 이 기계는 해와 달의 위치를 계산하고 일식과 월식을 미리 알려 주던 장치로 밝혀졌다.</p>
+    </div>
+  </a>
+</article>
+
+  <article class="card">
+  <a href="/ilutoo/posts/tunguska-event/" class="card-link">
+    <div class="card-media">
+      <img src="/ilutoo/assets/img/posts/tunguska-event/01_Tunguska_Ereignis-1.jpg" alt="" loading="lazy">
+    </div>
+    <div class="card-body">
+      <p class="card-meta">
+        <span class="card-cat">정리/미스터리</span>
+        <time class="card-date" datetime="2026-12-04T11:00:00+09:00">2026. 12. 4.</time>
+      </p>
+      <h2 class="card-title">퉁구스카 대폭발</h2>
+      <p class="card-summary">1908년 6월 30일 아침 7시 15분쯤, 러시아 시베리아 한복판의 포드카멘나야퉁구스카강 근처 하늘에서 거대한 불덩이가 터졌다. 당시 러시아가 쓰던 율리우스력으로는 6월 17일이다. 폭발이 휩쓸고 간 숲은 2,000㎢가 넘는다. 그런데 운석이 떨어진 구덩이도, 운석 조각도 나오지...</p>
+    </div>
+  </a>
+</article>
+
+  <article class="card">
+  <a href="/ilutoo/posts/roanoke-colony/" class="card-link">
+    <div class="card-media">
+      <img src="/ilutoo/assets/img/posts/roanoke-colony/01_Ruins_of_the_English_Settlement_at_Roano.jpg" alt="" loading="lazy">
+    </div>
+    <div class="card-body">
+      <p class="card-meta">
+        <span class="card-cat">정리/미스터리</span>
+        <time class="card-date" datetime="2026-12-04T10:00:00+09:00">2026. 12. 4.</time>
+      </p>
+      <h2 class="card-title">로어노크 식민지 실종</h2>
+      <p class="card-summary">1590년 8월 18일, 존 화이트는 3년 만에 지금의 미국 노스캐롤라이나 앞바다에 있는 로어노크섬에 다시 올랐다. 1587년 그가 두고 떠난 정착민은 남자와 여자, 아이까지 100명이 넘었다. 그 가운데에는 그의 딸과 사위, 이날로 꼭 세 살이 되는 손녀도 있었다. 섬에는 아무도...</p>
+    </div>
+  </a>
+</article>
+
+  <article class="card">
+  <a href="/ilutoo/posts/voynich-manuscript/" class="card-link">
+    <div class="card-media">
+      <img src="/ilutoo/assets/img/posts/voynich-manuscript/01_DroseraVoynichManuscriptF56r.jpg" alt="" loading="lazy">
+    </div>
+    <div class="card-body">
+      <p class="card-meta">
+        <span class="card-cat">정리/미스터리</span>
+        <time class="card-date" datetime="2026-12-04T09:00:00+09:00">2026. 12. 4.</time>
+      </p>
+      <h2 class="card-title">보이니치 필사본</h2>
+      <p class="card-summary">미국 예일 대학교 바이네케 희귀본 도서관에는 아직 아무도 읽지 못한 책이 한 권 있다. 소장 번호는 Beinecke MS 408. 양피지 240쪽 남짓에 어느 언어인지 모를 글자가 빼곡하다. 글자 사이로는 처음 보는 식물과 물에 몸을 담근 여인들, 별과 원으로 짠 도표가 들어차 있다.</p>
+    </div>
+  </a>
+</article>
+
 </div>
 
 </main>
@@ -222,9 +442,10 @@
       <a href="/ilutoo/guestbook/">방명록</a>
       <a href="/ilutoo/feed.xml">RSS</a>
       <a href="/ilutoo/privacy/">개인정보처리방침</a>
-      <a href="https://jueundev.github.io/" target="_blank" rel="noopener">Life in Beta</a>
-      <a href="https://blog.naver.com/ilutoo" target="_blank" rel="noopener">두잇 & 스테이</a>
+      <a href="https://jueundev.github.io/life-in-beta/" target="_blank" rel="noopener">Life in Beta (GitHub)</a>
+      <a href="https://life-in-beta.tistory.com/" target="_blank" rel="noopener">Life in Beta (티스토리)</a>
       <a href="https://ilutoo.tistory.com/" target="_blank" rel="noopener">I Love You Too (티스토리)</a>
+      <a href="https://blog.naver.com/ilutoo" target="_blank" rel="noopener">두잇 & 스테이 (네이버)</a>
     </nav>
   </div>
 </footer>

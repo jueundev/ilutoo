@@ -35,7 +35,7 @@
     var t = null;
     try { t = localStorage.getItem('ilutoo-theme'); } catch (e) {}
     if (t !== 'light' && t !== 'dark') {
-      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      t = 'light'; // 방문자가 고르기 전까지 기본은 밝은 테마
     }
     document.documentElement.setAttribute('data-theme', t);
   })();
@@ -112,7 +112,7 @@
     <p class="drawer-label">카테고리</p>
     <div class="drawer-cat"><ul class="tt_category">
   <li class="">
-    <a href="/ilutoo/category/" class="link_tit">분류 전체보기 <span class="c_cnt">(0)</span></a>
+    <a href="/ilutoo/category/" class="link_tit">분류 전체보기 <span class="c_cnt">(10)</span></a>
     <ul class="category_list">
       <li class="">
         <a href="/ilutoo/category/%EC%98%A4%EB%8A%98%20%ED%95%98%EB%A3%A8/" class="link_item">오늘 하루 <span class="c_cnt">(0)</span></a>
@@ -149,11 +149,11 @@
         </ul>
       </li>
       <li class="">
-        <a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/" class="link_item">정리 <span class="c_cnt">(0)</span></a>
+        <a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/" class="link_item">정리 <span class="c_cnt">(10)</span></a>
         <ul class="sub_category_list">
-          <li class=""><a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/%EC%A0%95%EB%B3%B4/" class="link_sub_item">정보 <span class="c_cnt">(0)</span></a></li>
+          <li class=""><a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/%EC%A0%95%EB%B3%B4/" class="link_sub_item">정보 <span class="c_cnt">(6)</span></a></li>
           <li class=""><a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/%EB%8F%85%EC%84%9C/" class="link_sub_item">독서 <span class="c_cnt">(0)</span></a></li>
-          <li class=""><a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/%EB%AF%B8%EC%8A%A4%ED%84%B0%EB%A6%AC/" class="link_sub_item">미스터리 <span class="c_cnt">(0)</span></a></li>
+          <li class=""><a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/%EB%AF%B8%EC%8A%A4%ED%84%B0%EB%A6%AC/" class="link_sub_item">미스터리 <span class="c_cnt">(4)</span></a></li>
         </ul>
       </li>
       <li class="">
@@ -189,9 +189,10 @@
   </div>
   <div class="drawer-section drawer-blogs">
     <p class="drawer-label">다른 블로그</p>
-    <a class="blog-link" href="https://jueundev.github.io/" target="_blank" rel="noopener"><b>Life in Beta</b><span>개발 블로그</span></a>
-    <a class="blog-link" href="https://blog.naver.com/ilutoo" target="_blank" rel="noopener"><b>두잇 & 스테이</b><span>네이버 블로그</span></a>
-    <a class="blog-link" href="https://ilutoo.tistory.com/" target="_blank" rel="noopener"><b>I Love You Too (티스토리)</b><span>티스토리</span></a>
+    <a class="blog-link" href="https://jueundev.github.io/life-in-beta/" target="_blank" rel="noopener"><b>Life in Beta</b><span><span class="lb-platform is-github">GitHub</span>개발 블로그</span></a>
+    <a class="blog-link" href="https://life-in-beta.tistory.com/" target="_blank" rel="noopener"><b>Life in Beta</b><span><span class="lb-platform is-tistory">티스토리</span>개발 블로그</span></a>
+    <a class="blog-link" href="https://ilutoo.tistory.com/" target="_blank" rel="noopener"><b>I Love You Too</b><span><span class="lb-platform is-tistory">티스토리</span>일상 기록</span></a>
+    <a class="blog-link" href="https://blog.naver.com/ilutoo" target="_blank" rel="noopener"><b>두잇 & 스테이</b><span><span class="lb-platform is-naver">네이버</span>맛집, 일상</span></a>
   </div>
   <div class="drawer-links">
     <a href="/ilutoo/tag/">태그</a>
@@ -222,9 +223,10 @@
       <a href="/ilutoo/guestbook/">방명록</a>
       <a href="/ilutoo/feed.xml">RSS</a>
       <a href="/ilutoo/privacy/">개인정보처리방침</a>
-      <a href="https://jueundev.github.io/" target="_blank" rel="noopener">Life in Beta</a>
-      <a href="https://blog.naver.com/ilutoo" target="_blank" rel="noopener">두잇 & 스테이</a>
+      <a href="https://jueundev.github.io/life-in-beta/" target="_blank" rel="noopener">Life in Beta (GitHub)</a>
+      <a href="https://life-in-beta.tistory.com/" target="_blank" rel="noopener">Life in Beta (티스토리)</a>
       <a href="https://ilutoo.tistory.com/" target="_blank" rel="noopener">I Love You Too (티스토리)</a>
+      <a href="https://blog.naver.com/ilutoo" target="_blank" rel="noopener">두잇 & 스테이 (네이버)</a>
     </nav>
   </div>
 </footer>

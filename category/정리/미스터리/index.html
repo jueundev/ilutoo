@@ -35,7 +35,7 @@
     var t = null;
     try { t = localStorage.getItem('ilutoo-theme'); } catch (e) {}
     if (t !== 'light' && t !== 'dark') {
-      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      t = 'light'; // 방문자가 고르기 전까지 기본은 밝은 테마
     }
     document.documentElement.setAttribute('data-theme', t);
   })();
@@ -112,7 +112,7 @@
     <p class="drawer-label">카테고리</p>
     <div class="drawer-cat"><ul class="tt_category">
   <li class="">
-    <a href="/ilutoo/category/" class="link_tit">분류 전체보기 <span class="c_cnt">(0)</span></a>
+    <a href="/ilutoo/category/" class="link_tit">분류 전체보기 <span class="c_cnt">(10)</span></a>
     <ul class="category_list">
       <li class="">
         <a href="/ilutoo/category/%EC%98%A4%EB%8A%98%20%ED%95%98%EB%A3%A8/" class="link_item">오늘 하루 <span class="c_cnt">(0)</span></a>
@@ -149,11 +149,11 @@
         </ul>
       </li>
       <li class="">
-        <a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/" class="link_item">정리 <span class="c_cnt">(0)</span></a>
+        <a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/" class="link_item">정리 <span class="c_cnt">(10)</span></a>
         <ul class="sub_category_list">
-          <li class=""><a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/%EC%A0%95%EB%B3%B4/" class="link_sub_item">정보 <span class="c_cnt">(0)</span></a></li>
+          <li class=""><a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/%EC%A0%95%EB%B3%B4/" class="link_sub_item">정보 <span class="c_cnt">(6)</span></a></li>
           <li class=""><a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/%EB%8F%85%EC%84%9C/" class="link_sub_item">독서 <span class="c_cnt">(0)</span></a></li>
-          <li class=""><a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/%EB%AF%B8%EC%8A%A4%ED%84%B0%EB%A6%AC/" class="link_sub_item">미스터리 <span class="c_cnt">(0)</span></a></li>
+          <li class=""><a href="/ilutoo/category/%EC%A0%95%EB%A6%AC/%EB%AF%B8%EC%8A%A4%ED%84%B0%EB%A6%AC/" class="link_sub_item">미스터리 <span class="c_cnt">(4)</span></a></li>
         </ul>
       </li>
       <li class="">
@@ -189,9 +189,10 @@
   </div>
   <div class="drawer-section drawer-blogs">
     <p class="drawer-label">다른 블로그</p>
-    <a class="blog-link" href="https://jueundev.github.io/" target="_blank" rel="noopener"><b>Life in Beta</b><span>개발 블로그</span></a>
-    <a class="blog-link" href="https://blog.naver.com/ilutoo" target="_blank" rel="noopener"><b>두잇 & 스테이</b><span>네이버 블로그</span></a>
-    <a class="blog-link" href="https://ilutoo.tistory.com/" target="_blank" rel="noopener"><b>I Love You Too (티스토리)</b><span>티스토리</span></a>
+    <a class="blog-link" href="https://jueundev.github.io/life-in-beta/" target="_blank" rel="noopener"><b>Life in Beta</b><span><span class="lb-platform is-github">GitHub</span>개발 블로그</span></a>
+    <a class="blog-link" href="https://life-in-beta.tistory.com/" target="_blank" rel="noopener"><b>Life in Beta</b><span><span class="lb-platform is-tistory">티스토리</span>개발 블로그</span></a>
+    <a class="blog-link" href="https://ilutoo.tistory.com/" target="_blank" rel="noopener"><b>I Love You Too</b><span><span class="lb-platform is-tistory">티스토리</span>일상 기록</span></a>
+    <a class="blog-link" href="https://blog.naver.com/ilutoo" target="_blank" rel="noopener"><b>두잇 & 스테이</b><span><span class="lb-platform is-naver">네이버</span>맛집, 일상</span></a>
   </div>
   <div class="drawer-links">
     <a href="/ilutoo/tag/">태그</a>
@@ -203,13 +204,100 @@
 <main id="content" class="site-main">
 <section class="list-head">
   <p class="list-kicker" id="listKicker">카테고리</p>
-  <h1 class="list-title" id="listTitle">정리/미스터리 <span class="list-count" id="listCount">(0)</span></h1>
+  <h1 class="list-title" id="listTitle">정리/미스터리 <span class="list-count" id="listCount">(4)</span></h1>
   <p class="list-desc"></p>
 </section>
 <ol class="list-rows" id="listRows">
+  <li>
+    <a href="/ilutoo/posts/antikythera-mechanism/">
+      <span class="row-title">안티키테라 기계</span>
+      <time class="row-date">2026. 12. 4. 12:00</time>
+    </a>
+  </li>
+  <li>
+    <a href="/ilutoo/posts/tunguska-event/">
+      <span class="row-title">퉁구스카 대폭발</span>
+      <time class="row-date">2026. 12. 4. 11:00</time>
+    </a>
+  </li>
+  <li>
+    <a href="/ilutoo/posts/roanoke-colony/">
+      <span class="row-title">로어노크 식민지 실종</span>
+      <time class="row-date">2026. 12. 4. 10:00</time>
+    </a>
+  </li>
+  <li>
+    <a href="/ilutoo/posts/voynich-manuscript/">
+      <span class="row-title">보이니치 필사본</span>
+      <time class="row-date">2026. 12. 4. 09:00</time>
+    </a>
+  </li>
 </ol>
-<p class="empty-note">글이 없습니다.</p>
 <div class="entries" id="entries">
+  <article class="card">
+  <a href="/ilutoo/posts/antikythera-mechanism/" class="card-link">
+    <div class="card-media">
+      <img src="/ilutoo/assets/img/posts/antikythera-mechanism/01_Ancient_Greece_The_Antikythera_Mechanism.jpg" alt="" loading="lazy">
+    </div>
+    <div class="card-body">
+      <p class="card-meta">
+        <span class="card-cat">정리/미스터리</span>
+        <time class="card-date" datetime="2026-12-04T12:00:00+09:00">2026. 12. 4.</time>
+      </p>
+      <h2 class="card-title">안티키테라 기계</h2>
+      <p class="card-summary">그리스 아테네 국립고고학박물관의 청동 전시실에는 삭아서 돌덩이처럼 굳은 청동 조각들이 놓여 있다. 가장 큰 조각 안에는 톱니바퀴가 겹겹이 박혀 있다. 2천 년도 더 전에 바다에 가라앉은 이 기계는 해와 달의 위치를 계산하고 일식과 월식을 미리 알려 주던 장치로 밝혀졌다.</p>
+    </div>
+  </a>
+</article>
+
+  <article class="card">
+  <a href="/ilutoo/posts/tunguska-event/" class="card-link">
+    <div class="card-media">
+      <img src="/ilutoo/assets/img/posts/tunguska-event/01_Tunguska_Ereignis-1.jpg" alt="" loading="lazy">
+    </div>
+    <div class="card-body">
+      <p class="card-meta">
+        <span class="card-cat">정리/미스터리</span>
+        <time class="card-date" datetime="2026-12-04T11:00:00+09:00">2026. 12. 4.</time>
+      </p>
+      <h2 class="card-title">퉁구스카 대폭발</h2>
+      <p class="card-summary">1908년 6월 30일 아침 7시 15분쯤, 러시아 시베리아 한복판의 포드카멘나야퉁구스카강 근처 하늘에서 거대한 불덩이가 터졌다. 당시 러시아가 쓰던 율리우스력으로는 6월 17일이다. 폭발이 휩쓸고 간 숲은 2,000㎢가 넘는다. 그런데 운석이 떨어진 구덩이도, 운석 조각도 나오지...</p>
+    </div>
+  </a>
+</article>
+
+  <article class="card">
+  <a href="/ilutoo/posts/roanoke-colony/" class="card-link">
+    <div class="card-media">
+      <img src="/ilutoo/assets/img/posts/roanoke-colony/01_Ruins_of_the_English_Settlement_at_Roano.jpg" alt="" loading="lazy">
+    </div>
+    <div class="card-body">
+      <p class="card-meta">
+        <span class="card-cat">정리/미스터리</span>
+        <time class="card-date" datetime="2026-12-04T10:00:00+09:00">2026. 12. 4.</time>
+      </p>
+      <h2 class="card-title">로어노크 식민지 실종</h2>
+      <p class="card-summary">1590년 8월 18일, 존 화이트는 3년 만에 지금의 미국 노스캐롤라이나 앞바다에 있는 로어노크섬에 다시 올랐다. 1587년 그가 두고 떠난 정착민은 남자와 여자, 아이까지 100명이 넘었다. 그 가운데에는 그의 딸과 사위, 이날로 꼭 세 살이 되는 손녀도 있었다. 섬에는 아무도...</p>
+    </div>
+  </a>
+</article>
+
+  <article class="card">
+  <a href="/ilutoo/posts/voynich-manuscript/" class="card-link">
+    <div class="card-media">
+      <img src="/ilutoo/assets/img/posts/voynich-manuscript/01_DroseraVoynichManuscriptF56r.jpg" alt="" loading="lazy">
+    </div>
+    <div class="card-body">
+      <p class="card-meta">
+        <span class="card-cat">정리/미스터리</span>
+        <time class="card-date" datetime="2026-12-04T09:00:00+09:00">2026. 12. 4.</time>
+      </p>
+      <h2 class="card-title">보이니치 필사본</h2>
+      <p class="card-summary">미국 예일 대학교 바이네케 희귀본 도서관에는 아직 아무도 읽지 못한 책이 한 권 있다. 소장 번호는 Beinecke MS 408. 양피지 240쪽 남짓에 어느 언어인지 모를 글자가 빼곡하다. 글자 사이로는 처음 보는 식물과 물에 몸을 담근 여인들, 별과 원으로 짠 도표가 들어차 있다.</p>
+    </div>
+  </a>
+</article>
+
 </div>
 
 </main>
@@ -222,9 +310,10 @@
       <a href="/ilutoo/guestbook/">방명록</a>
       <a href="/ilutoo/feed.xml">RSS</a>
       <a href="/ilutoo/privacy/">개인정보처리방침</a>
-      <a href="https://jueundev.github.io/" target="_blank" rel="noopener">Life in Beta</a>
-      <a href="https://blog.naver.com/ilutoo" target="_blank" rel="noopener">두잇 & 스테이</a>
+      <a href="https://jueundev.github.io/life-in-beta/" target="_blank" rel="noopener">Life in Beta (GitHub)</a>
+      <a href="https://life-in-beta.tistory.com/" target="_blank" rel="noopener">Life in Beta (티스토리)</a>
       <a href="https://ilutoo.tistory.com/" target="_blank" rel="noopener">I Love You Too (티스토리)</a>
+      <a href="https://blog.naver.com/ilutoo" target="_blank" rel="noopener">두잇 & 스테이 (네이버)</a>
     </nav>
   </div>
 </footer>
